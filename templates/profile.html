@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Профиль — The Deadline Vault{% endblock %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card glass">
+    <div class="pill">✨ Профиль</div>
+    <h1 class="section-title">Настройки аккаунта</h1>
+
+    <form class="auth-form" method="post">
+      <div class="sr-field">
+        <label>ФИО</label>
+        <input name="full_name" type="text" value="{{ user.full_name }}">
+        {% if errors.full_name %}<p class="sr-error">{{ errors.full_name }}</p>{% endif %}
+      </div>
+
+      {% if user.role == 'student' %}
+      <div class="two-col">
+        <div class="sr-field">
+          <label>Группа</label>
+          <input name="group" type="text" value="{{ user.group }}">
+          {% if errors.group %}<p class="sr-error">{{ errors.group }}</p>{% endif %}
+        </div>
+        <div class="sr-field">
+          <label>Курс</label>
+          <select name="course">
+            {% for n in ["1","2","3","4","5","6"] %}
+            <option value="{{ n }}" {% if user.course == n %}selected{% endif %}>{{ n }} курс</option>
+            {% endfor %}
+          </select>
+          {% if errors.course %}<p class="sr-error">{{ errors.course }}</p>{% endif %}
+        </div>
+      </div>
+      {% elif user.role == 'teacher' %}
+      <div class="two-col">
+        <div class="sr-field">
+          <label>Кафедра / подразделение</label>
+          <input name="teacher_department" type="text" value="{{ user.teacher_department }}">
+          {% if errors.teacher_department %}<p class="sr-error">{{ errors.teacher_department }}</p>{% endif %}
+        </div>
+        <div class="sr-field">
+          <label>Должность</label>
+          <input name="teacher_position" type="text" value="{{ user.teacher_position }}">
+          {% if errors.teacher_position %}<p class="sr-error">{{ errors.teacher_position }}</p>{% endif %}
+        </div>
+      </div>
+      <div class="sr-field">
+        <label>Дисциплина / направление</label>
+        <input name="teacher_subject" type="text" value="{{ user.teacher_subject }}">
+        {% if errors.teacher_subject %}<p class="sr-error">{{ errors.teacher_subject }}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      <button class="primary-btn" type="submit">Сохранить изменения ⭐</button>
+    </form>
+
+    <div class="divider"></div>
+
+    <h2 class="section-subtitle">Смена пароля</h2>
+    <form class="auth-form" method="post" action="{{ url_for('change_password') }}">
+      <div class="sr-field">
+        <label>Текущий пароль</label>
+        <input name="current_password" type="password">
+      </div>
+      <div class="two-col">
+        <div class="sr-field">
+          <label>Новый пароль</label>
+          <input name="new_password" type="password">
+        </div>
+        <div class="sr-field">
+          <label>Подтверждение</label>
+          <input name="confirm_new_password" type="password">
+        </div>
+      </div>
+      <button class="primary-btn" type="submit">Изменить пароль ✨</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

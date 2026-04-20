@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+{% block title %}Панель модератора — The Deadline Vault{% endblock %}
+{% block content %}
+<div class="dashboard-page">
+  <div class="dashboard-shell single">
+    <main class="content-column">
+      <section class="hero glass">
+        <div class="pill">✨ Модератор</div>
+        <h1>Проверка материалов</h1>
+        <p>Просматривайте новые материалы, редактируйте их при необходимости, одобряйте публикацию или отправляйте на доработку.</p>
+      </section>
+
+      <section class="glass panel">
+        <form class="toolbar-form" method="get">
+          <select name="status">
+            <option value="">Все статусы</option>
+            <option value="pending" {% if status_filter == "pending" %}selected{% endif %}>На модерации</option>
+            <option value="approved" {% if status_filter == "approved" %}selected{% endif %}>Одобрено</option>
+            <option value="rejected" {% if status_filter == "rejected" %}selected{% endif %}>Отклонено</option>
+          </select>
+          <button class="primary-btn" type="submit">Показать</button>
+        </form>
+      </section>
+
+      <section class="card-grid one-col">
+        {% for item in materials %}
+        <article class="card glass">
+          <div class="card-top">
+            <span class="tag">{{ item.type }}</span>
+            <span class="status-chip status-{{ item.status }}">{{ item.status }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p class="muted">{{ item.description }}</p>
+          <div class="card-meta">Автор: {{ item.author_name }} · Группа: {{ item.target_group }}</div>
+          {% if item.original_filename %}
+          <div class="file-chip">📎 {{ item.original_filename }}</div>
+          {% endif %}
+          <details class="details-box">
+            <summary>Показать содержимое</summary>
+            <div class="detail-content">{{ item.content }}</div>
+          </details>
+          <div class="card-actions">
+            <a class="secondary-btn" href="{{ url_for('moderator_edit_material', material_id=item.id) }}">Редактировать ✨</a>
+            <a class="secondary-btn" href="{{ url_for('material_detail', material_id=item.id) }}">Открыть</a>
+          </div>
+          <form class="review-form" method="post" action="{{ url_for('review_material', material_id=item.id) }}">
+            <textarea name="comment" rows="3" placeholder="Комментарий модератора">{{ item.moderator_comment }}</textarea>
+            <div class="card-actions">
+              <button class="primary-btn" name="action" value="approve" type="submit">Одобрить ⭐</button>
+              <button class="secondary-btn reject-btn" name="action" value="reject" type="submit">Отклонить</button>
+            </div>
+          </form>
+        </article>
+        {% else %}
+        <div class="empty-state glass"><h3>Нет материалов для проверки</h3></div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

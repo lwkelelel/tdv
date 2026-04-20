@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Панель администратора{% endblock %}
+{% block content %}
+<div class="dashboard-page">
+  <div class="dashboard-shell single">
+    <main class="content-column">
+      <section class="hero glass">
+        <div class="pill">✨ Администратор</div>
+        <h1>Управление системой</h1>
+        <p>Контроль пользователей, ролей и общей активности платформы.</p>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card glass"><span>Пользователи</span><strong>{{ stats.users }}</strong></div>
+        <div class="stat-card glass"><span>Студенты</span><strong>{{ stats.students }}</strong></div>
+        <div class="stat-card glass"><span>Преподаватели</span><strong>{{ stats.teachers }}</strong></div>
+        <div class="stat-card glass"><span>Модераторы</span><strong>{{ stats.moderators }}</strong></div>
+        <div class="stat-card glass"><span>Материалы</span><strong>{{ stats.materials }}</strong></div>
+        <div class="stat-card glass"><span>На модерации</span><strong>{{ stats.pending }}</strong></div>
+      </section>
+
+      <section class="table-wrap glass">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Пользователь</th>
+              <th>Email</th>
+              <th>Роль</th>
+              <th>Группа</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+            <tr>
+              <td>{{ u.full_name }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.role }}</td>
+              <td>{{ u.student_group or "—" }}</td>
+              <td>
+                <form class="inline-form" method="post" action="{{ url_for('change_user_role', user_id=u.id) }}">
+                  <select name="role">
+                    {% for role in ["student","teacher","moderator","admin"] %}
+                    <option value="{{ role }}" {% if u.role == role %}selected{% endif %}>{{ role }}</option>
+                    {% endfor %}
+                  </select>
+                  <button class="primary-btn small-btn" type="submit">Сохранить</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

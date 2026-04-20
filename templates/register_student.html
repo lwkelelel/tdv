@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Регистрация студента — The Deadline Vault{% endblock %}
+{% block content %}
+<div class="auth-page wide-auth">
+  <div class="split-layout">
+    <section class="marketing-card glass">
+      <div class="pill">✨ The Deadline Vault</div>
+      <div class="auth-icon">⭐</div>
+      <h1 class="hero-title">Регистрация студента</h1>
+      <p class="hero-subtitle">Заполните форму студента, чтобы получить доступ к утверждённым материалам, поиску и избранному.</p>
+      <div class="feature-grid">
+        <div class="feature-item"><strong>⭐ Личный кабинет</strong><span>Просмотр материалов и дедлайнов по вашей группе.</span></div>
+        <div class="feature-item"><strong>✨ Поиск и фильтры</strong><span>Быстрый доступ к нужным материалам.</span></div>
+        <div class="feature-item"><strong>⭐ Избранное</strong><span>Сохраняйте важные материалы в личной подборке.</span></div>
+        <div class="feature-item"><strong>✨ Профиль</strong><span>Редактирование личных данных и пароля.</span></div>
+      </div>
+    </section>
+
+    <section class="auth-card glass">
+      <h2 class="section-title">Анкета студента</h2>
+      {% if errors.general %}<p class="sr-error">{{ errors.general }}</p>{% endif %}
+      <form class="auth-form" method="post" action="{{ url_for('register_student') }}">
+        <div class="sr-field">
+          <label for="full_name">ФИО</label>
+          <input id="full_name" name="full_name" type="text" value="{{ form.full_name }}" placeholder="Введите ФИО">
+          {% if errors.full_name %}<p class="sr-error">{{ errors.full_name }}</p>{% endif %}
+        </div>
+
+        <div class="two-col">
+          <div class="sr-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="Введите email">
+            {% if errors.email %}<p class="sr-error">{{ errors.email }}</p>{% endif %}
+          </div>
+          <div class="sr-field">
+            <label>Роль</label>
+            <input type="text" value="Студент" disabled>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="sr-field">
+            <label for="group">Группа</label>
+            <input id="group" name="group" type="text" value="{{ form.group }}" placeholder="Например ИВТ-ПО-202Б">
+            {% if errors.group %}<p class="sr-error">{{ errors.group }}</p>{% endif %}
+          </div>
+          <div class="sr-field">
+            <label for="course">Курс</label>
+            <select id="course" name="course">
+              <option value="">Выберите курс</option>
+              {% for n in ["1","2","3","4","5","6"] %}
+              <option value="{{ n }}" {% if form.course == n %}selected{% endif %}>{{ n }} курс</option>
+              {% endfor %}
+            </select>
+            {% if errors.course %}<p class="sr-error">{{ errors.course }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="sr-field">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" placeholder="Минимум 6 символов">
+            {% if errors.password %}<p class="sr-error">{{ errors.password }}</p>{% endif %}
+          </div>
+          <div class="sr-field">
+            <label for="confirm_password">Подтверждение</label>
+            <input id="confirm_password" name="confirm_password" type="password" placeholder="Повторите пароль">
+            {% if errors.confirm_password %}<p class="sr-error">{{ errors.confirm_password }}</p>{% endif %}
+          </div>
+        </div>
+
+        <label class="checkbox-card">
+          <input type="checkbox" name="agree">
+          <span>Подтверждаю согласие на обработку данных.</span>
+        </label>
+        {% if errors.agree %}<p class="sr-error">{{ errors.agree }}</p>{% endif %}
+
+        <button class="primary-btn" type="submit">⭐ Зарегистрировать студента</button>
+      </form>
+      <p class="auth-bottom-text">Нужна форма преподавателя? <a href="{{ url_for('register_teacher') }}">Открыть регистрацию преподавателя ✨</a></p>
+    </section>
+  </div>
+</div>
+{% endblock %}

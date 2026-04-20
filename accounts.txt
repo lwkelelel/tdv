@@ -1,0 +1,17 @@
+THE DEADLINE VAULT — ТЕСТОВЫЕ АККАУНТЫ ⭐
+
+Студент:
+email: student@vault.ru
+password: student123
+
+Преподаватель:
+email: teacher@vault.ru
+password: teacher123
+
+Модератор:
+email: moderator@vault.ru
+password: moderator123
+
+Администратор:
+email: admin@vault.ru
+password: admin123

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<div class="auth-page wide-auth">
+  <div class="split-layout">
+    <section class="marketing-card glass">
+      <div class="pill">✨ Современная платформа</div>
+      <div class="auth-icon">⭐</div>
+      <h1 class="hero-title">Личный кабинет студентов и преподавателей</h1>
+      <p class="hero-subtitle">Единое пространство для материалов, модерации, ролей и управления пользователями.</p>
+      <div class="feature-grid">
+        <div class="feature-item"><strong>⭐ Студент</strong><span>Поиск, просмотр и избранное.</span></div>
+        <div class="feature-item"><strong>✨ Преподаватель</strong><span>Добавление и редактирование материалов.</span></div>
+        <div class="feature-item"><strong>⭐ Модератор</strong><span>Проверка и одобрение контента.</span></div>
+        <div class="feature-item"><strong>✨ Администратор</strong><span>Управление ролями и системой.</span></div>
+      </div>
+    </section>
+
+    <section class="auth-card glass">
+      <h2 class="section-title">Создание аккаунта</h2>
+      {% if errors.general %}<p class="sr-error">{{ errors.general }}</p>{% endif %}
+      <form class="auth-form" method="post" action="{{ url_for('register') }}">
+        <div class="sr-field">
+          <label for="full_name">ФИО</label>
+          <input id="full_name" name="full_name" type="text" value="{{ form.full_name }}" placeholder="Введите ФИО">
+          {% if errors.full_name %}<p class="sr-error">{{ errors.full_name }}</p>{% endif %}
+        </div>
+
+        <div class="two-col">
+          <div class="sr-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="Введите email">
+            {% if errors.email %}<p class="sr-error">{{ errors.email }}</p>{% endif %}
+          </div>
+          <div class="sr-field">
+            <label for="role">Роль</label>
+            <select id="role" name="role">
+              <option value="student" {% if form.role == "student" %}selected{% endif %}>Студент</option>
+              <option value="teacher" {% if form.role == "teacher" %}selected{% endif %}>Преподаватель</option>
+            </select>
+            {% if errors.role %}<p class="sr-error">{{ errors.role }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="sr-field">
+            <label for="group">Группа</label>
+            <input id="group" name="group" type="text" value="{{ form.group }}" placeholder="Например ИВТ-ПО-202Б">
+            {% if errors.group %}<p class="sr-error">{{ errors.group }}</p>{% endif %}
+          </div>
+          <div class="sr-field">
+            <label for="course">Курс</label>
+            <select id="course" name="course">
+              <option value="">Выберите курс</option>
+              {% for n in ["1","2","3","4","5","6"] %}
+              <option value="{{ n }}" {% if form.course == n %}selected{% endif %}>{{ n }} курс</option>
+              {% endfor %}
+            </select>
+            {% if errors.course %}<p class="sr-error">{{ errors.course }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="sr-field">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" placeholder="Минимум 6 символов">
+            {% if errors.password %}<p class="sr-error">{{ errors.password }}</p>{% endif %}
+          </div>
+          <div class="sr-field">
+            <label for="confirm_password">Подтверждение</label>
+            <input id="confirm_password" name="confirm_password" type="password" placeholder="Повторите пароль">
+            {% if errors.confirm_password %}<p class="sr-error">{{ errors.confirm_password }}</p>{% endif %}
+          </div>
+        </div>
+
+        <label class="checkbox-card">
+          <input type="checkbox" name="agree">
+          <span>Подтверждаю согласие на обработку данных.</span>
+        </label>
+        {% if errors.agree %}<p class="sr-error">{{ errors.agree }}</p>{% endif %}
+
+        <button class="primary-btn" type="submit">⭐ Создать аккаунт</button>
+      </form>
+      <p class="auth-bottom-text">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти ✨</a></p>
+    </section>
+  </div>
+</div>
+{% endblock %}

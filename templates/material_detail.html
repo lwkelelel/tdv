@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+{% block title %}{{ material.title }} — The Deadline Vault{% endblock %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card glass">
+    <div class="pill">✨ Материал</div>
+    <h1 class="section-title">{{ material.title }}</h1>
+    <p class="muted">{{ material.description }}</p>
+
+    <div class="teacher-meta-list material-meta-list">
+      <div><span>Тип</span><strong>{{ material.type }}</strong></div>
+      <div><span>Автор</span><strong>{{ material.author_name }}</strong></div>
+      <div><span>Группа</span><strong>{{ material.target_group or '—' }}</strong></div>
+      <div><span>Статус</span><strong>{{ material.status }}</strong></div>
+    </div>
+
+    {% if material.original_filename %}
+    <div class="download-box">
+      <span>Прикреплённый файл: <strong>{{ material.original_filename }}</strong></span>
+      <a class="primary-btn" href="{{ url_for('uploaded_file', filename=material.stored_filename) }}">Скачать файл ⭐</a>
+    </div>
+    {% endif %}
+
+    <div class="detail-content material-content-block">{{ material.content }}</div>
+
+    {% if material.moderator_comment %}
+    <div class="comment-box">
+      <h3>Комментарий модератора</h3>
+      <p>{{ material.moderator_comment }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card-actions">
+      <a class="secondary-btn" href="{{ url_for('dashboard') }}">Назад</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

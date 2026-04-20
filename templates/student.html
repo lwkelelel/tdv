@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+{% block title %}Кабинет студента — The Deadline Vault{% endblock %}
+{% block content %}
+<div class="dashboard-page">
+  <div class="dashboard-shell">
+    <aside class="sidebar glass">
+      <div class="profile-avatar">⭐</div>
+      <h2>{{ user.full_name }}</h2>
+      <p>{{ user.group }} · {{ user.course }} курс</p>
+      <div class="muted">{{ user.email }}</div>
+      <div class="menu-list">
+        <a href="{{ url_for('student_dashboard') }}" class="menu-link">Все материалы</a>
+        <a href="{{ url_for('student_dashboard', favorites='1') }}" class="menu-link">Избранное ✨</a>
+        <a href="{{ url_for('create_material') }}" class="menu-link">Загрузить материал ⭐</a>
+        <a href="{{ url_for('profile') }}" class="menu-link">Профиль</a>
+      </div>
+    </aside>
+
+    <main class="content-column">
+      <section class="hero glass">
+        <div class="pill">✨ Студент</div>
+        <h1>Добро пожаловать ⭐</h1>
+        <p>Загружайте свои материалы, открывайте одобренные записи и сохраняйте важное в избранное.</p>
+      </section>
+
+      <section class="panel-head">
+        <a class="primary-btn" href="{{ url_for('create_material') }}">⭐ Загрузить материал</a>
+      </section>
+
+      <section class="glass panel">
+        <form class="toolbar-form" method="get">
+          <input type="text" name="q" value="{{ request.args.get('q', '') }}" placeholder="Поиск по названию, описанию, автору">
+          <select name="type">
+            <option value="">Все типы</option>
+            <option value="лекции" {% if selected_type == "лекции" %}selected{% endif %}>Лекции</option>
+            <option value="практика" {% if selected_type == "практика" %}selected{% endif %}>Практика</option>
+            <option value="методичка" {% if selected_type == "методичка" %}selected{% endif %}>Методичка</option>
+          </select>
+          <button class="primary-btn" type="submit">Найти</button>
+        </form>
+      </section>
+
+      <section class="card-grid">
+        {% for item in materials %}
+        <article class="card glass">
+          <div class="card-top">
+            <span class="tag">{{ item.type }}</span>
+            {% if item.status == 'approved' %}
+            <form method="post" action="{{ url_for('toggle_favorite', material_id=item.id) }}">
+              <button class="star-btn" type="submit">{% if item.id in favorites %}⭐{% else %}☆{% endif %}</button>
+            </form>
+            {% else %}
+            <span class="status-chip status-{{ item.status }}">{{ item.status }}</span>
+            {% endif %}
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p class="muted">{{ item.description }}</p>
+          <div class="card-meta">Автор: {{ item.author_name }}</div>
+          <div class="card-meta">Статус: {{ item.status }}</div>
+          {% if item.original_filename %}
+          <div class="file-chip">📎 {{ item.original_filename }}</div>
+          {% endif %}
+          <div class="card-actions">
+            <a class="primary-btn" href="{{ url_for('material_detail', material_id=item.id) }}">Открыть ⭐</a>
+            {% if item.author_id == user.id %}
+            <a class="secondary-btn" href="{{ url_for('edit_material', material_id=item.id) }}">Редактировать</a>
+            <form method="post" action="{{ url_for('delete_material', material_id=item.id) }}" onsubmit="return confirm('Удалить материал?');">
+              <button type="submit" class="link-btn danger">Удалить</button>
+            </form>
+            {% endif %}
+          </div>
+        </article>
+        {% else %}
+        <div class="empty-state glass">
+          <h3>Материалы не найдены</h3>
+          <p>Попробуйте изменить фильтры или загрузите свой первый материал.</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+</div>
+{% endblock %}

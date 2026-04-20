@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+{% block title %}
+{% if mode == "create" %}Новый материал{% elif mode == "moderator_edit" %}Редактирование материала модератором{% else %}Редактирование материала{% endif %}
+{% endblock %}
+{% block content %}
+<div class="form-page">
+  <div class="form-card glass">
+    <div class="pill">
+      {% if editor_role == "teacher" %}✨ Преподаватель{% elif editor_role == "student" %}⭐ Студент{% else %}✨ Модератор{% endif %}
+    </div>
+    <h1 class="section-title">
+      {% if mode == "create" %}Загрузить материал{% elif mode == "moderator_edit" %}Редактировать материал{% else %}Редактировать материал{% endif %}
+    </h1>
+    <form class="auth-form" method="post" enctype="multipart/form-data">
+      <div class="sr-field">
+        <label>Название</label>
+        <input name="title" type="text" value="{{ form.title }}" placeholder="Введите название">
+        {% if errors.title %}<p class="sr-error">{{ errors.title }}</p>{% endif %}
+      </div>
+      <div class="two-col">
+        <div class="sr-field">
+          <label>Тип</label>
+          <select name="type">
+            <option value="">Выберите тип</option>
+            {% for t in ["Лекции", "Практика", "Методичка"] %}
+            <option value="{{ t }}" {% if form.type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.type %}<p class="sr-error">{{ errors.type }}</p>{% endif %}
+        </div>
+        <div class="sr-field">
+          <label>Целевая группа</label>
+          <input name="target_group" type="text" value="{{ form.target_group }}" placeholder="Например ИВТ-ПО-202Б">
+          {% if errors.target_group %}<p class="sr-error">{{ errors.target_group }}</p>{% endif %}
+        </div>
+      </div>
+      <div class="sr-field">
+        <label>Краткое описание</label>
+        <input name="description" type="text" value="{{ form.description }}" placeholder="Краткое описание материала">
+        {% if errors.description %}<p class="sr-error">{{ errors.description }}</p>{% endif %}
+      </div>
+      <div class="sr-field">
+        <label>Текстовое содержимое</label>
+        <textarea name="content" rows="10" placeholder="Введите текст материала или оставьте поле пустым, если загружаете файл">{{ form.content }}</textarea>
+        {% if errors.content %}<p class="sr-error">{{ errors.content }}</p>{% endif %}
+      </div>
+      <div class="sr-field">
+        <label>Файл материала</label>
+        <input name="attachment" type="file">
+        {% if material and material.original_filename %}
+        <p class="file-hint">Текущий файл: {{ material.original_filename }}</p>
+        {% endif %}
+        {% if errors.file %}<p class="sr-error">{{ errors.file }}</p>{% endif %}
+      </div>
+      <div class="card-actions">
+        <button class="primary-btn" type="submit">
+          {% if mode == "create" %}⭐ Отправить на модерацию{% elif mode == "moderator_edit" %}✨ Сохранить как модератор{% else %}⭐ Сохранить изменения{% endif %}
+        </button>
+        <a class="secondary-btn" href="{% if editor_role == 'teacher' %}{{ url_for('teacher_dashboard') }}{% elif editor_role == 'student' %}{{ url_for('student_dashboard') }}{% else %}{{ url_for('moderator_dashboard') }}{% endif %}">Назад</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
