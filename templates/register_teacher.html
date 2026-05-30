@@ -1,84 +1,76 @@
 {% extends "base.html" %}
 {% block title %}Регистрация преподавателя — The Deadline Vault{% endblock %}
 {% block content %}
-<div class="auth-page wide-auth">
+<div class="auth-page">
   <div class="split-layout">
     <section class="marketing-card glass">
-      <div class="pill">✨ The Deadline Vault</div>
-      <div class="auth-icon">✨</div>
-      <h1 class="hero-title">Регистрация преподавателя</h1>
-      <p class="hero-subtitle">После регистрации преподаватель получает отдельный кабинет для публикации материалов, отслеживания статусов и повторной отправки на модерацию.</p>
-      <div class="feature-grid">
-        <div class="feature-item"><strong>⭐ Личный кабинет</strong><span>Сводка по материалам и текущим статусам.</span></div>
-        <div class="feature-item"><strong>✨ Публикация</strong><span>Создание и редактирование учебных материалов.</span></div>
-        <div class="feature-item"><strong>⭐ Модерация</strong><span>Отслеживание замечаний и повторная отправка.</span></div>
-        <div class="feature-item"><strong>✨ Профиль</strong><span>Кафедра, дисциплина и должность в одном месте.</span></div>
-      </div>
+      <div class="pill">✨ Академический блок</div>
+      <h1 style="font-size: 2.2rem; font-weight:800;">Панель Преподавателя</h1>
+      <p class="muted">Публикуйте задания, лекции и отслеживайте, какие группы скачивают файлы вашего курса.</p>
     </section>
 
     <section class="auth-card glass">
-      <h2 class="section-title">Анкета преподавателя</h2>
-      {% if errors.general %}<p class="sr-error">{{ errors.general }}</p>{% endif %}
+      <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem;">Анкета преподавателя</h2>
       <form class="auth-form" method="post" action="{{ url_for('register_teacher') }}">
         <div class="sr-field">
-          <label for="full_name">ФИО</label>
-          <input id="full_name" name="full_name" type="text" value="{{ form.full_name }}" placeholder="Введите ФИО">
+          <label for="full_name">Полное имя (ФИО)</label>
+          <input id="full_name" name="full_name" type="text" value="{{ form.full_name }}" placeholder="Профессор Ковалев Александр">
           {% if errors.full_name %}<p class="sr-error">{{ errors.full_name }}</p>{% endif %}
         </div>
 
         <div class="two-col">
           <div class="sr-field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="Введите email">
+            <label for="email">Email адрес</label>
+            <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="teacher@vault.ru">
             {% if errors.email %}<p class="sr-error">{{ errors.email }}</p>{% endif %}
           </div>
           <div class="sr-field">
-            <label>Роль</label>
-            <input type="text" value="Преподаватель" disabled>
+            <label>Системная роль</label>
+            <input type="text" value="Преподаватель" disabled style="background: rgba(255,255,255,0.02); color: var(--accent-purple); font-weight: 600;">
           </div>
         </div>
 
         <div class="two-col">
           <div class="sr-field">
-            <label for="teacher_department">Кафедра / подразделение</label>
-            <input id="teacher_department" name="teacher_department" type="text" value="{{ form.teacher_department }}" placeholder="Например, кафедра ИТ">
+            <label for="teacher_department">Кафедра / Подразделение</label>
+            <input id="teacher_department" name="teacher_department" type="text" value="{{ form.teacher_department }}" placeholder="Кафедра Информационных Технологий">
             {% if errors.teacher_department %}<p class="sr-error">{{ errors.teacher_department }}</p>{% endif %}
           </div>
           <div class="sr-field">
             <label for="teacher_position">Должность</label>
-            <input id="teacher_position" name="teacher_position" type="text" value="{{ form.teacher_position }}" placeholder="Например, доцент">
+            <input id="teacher_position" name="teacher_position" type="text" value="{{ form.teacher_position }}" placeholder="Доцент / Профессор">
             {% if errors.teacher_position %}<p class="sr-error">{{ errors.teacher_position }}</p>{% endif %}
           </div>
         </div>
 
         <div class="sr-field">
-          <label for="teacher_subject">Дисциплина / направление</label>
-          <input id="teacher_subject" name="teacher_subject" type="text" value="{{ form.teacher_subject }}" placeholder="Например, Python, базы данных, ПД">
+          <label for="teacher_subject">Читаемая дисциплина (основная направление)</label>
+          <input id="teacher_subject" name="teacher_subject" type="text" value="{{ form.teacher_subject }}" placeholder="Проектирование баз данных / Язык Python">
           {% if errors.teacher_subject %}<p class="sr-error">{{ errors.teacher_subject }}</p>{% endif %}
         </div>
 
         <div class="two-col">
           <div class="sr-field">
             <label for="password">Пароль</label>
-            <input id="password" name="password" type="password" placeholder="Минимум 6 символов">
+            <input id="password" name="password" type="password" placeholder="••••••••">
             {% if errors.password %}<p class="sr-error">{{ errors.password }}</p>{% endif %}
           </div>
           <div class="sr-field">
             <label for="confirm_password">Подтверждение</label>
-            <input id="confirm_password" name="confirm_password" type="password" placeholder="Повторите пароль">
+            <input id="confirm_password" name="confirm_password" type="password" placeholder="••••••••">
             {% if errors.confirm_password %}<p class="sr-error">{{ errors.confirm_password }}</p>{% endif %}
           </div>
         </div>
 
-        <label class="checkbox-card">
-          <input type="checkbox" name="agree">
+        <label class="checkbox-card" style="display: flex; gap: 0.5rem; align-items: center; margin: 1rem 0; font-size: 0.85rem; color: var(--text-muted);">
+          <input type="checkbox" name="agree" style="width: auto;">
           <span>Подтверждаю согласие на обработку данных.</span>
         </label>
         {% if errors.agree %}<p class="sr-error">{{ errors.agree }}</p>{% endif %}
 
-        <button class="primary-btn" type="submit">⭐ Зарегистрировать преподавателя</button>
+        <button class="primary-btn" type="submit" style="width: 100%; padding: 0.9rem;">✨ Зарегистрировать профиль</button>
       </form>
-      <p class="auth-bottom-text">Нужна форма студента? <a href="{{ url_for('register_student') }}">Открыть регистрацию студента ✨</a></p>
+      <p class="auth-bottom-text">Нужна форма студента? <a href="{{ url_for('register_student') }}">Форма для студентов ⭐</a></p>
     </section>
   </div>
 </div>

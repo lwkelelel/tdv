@@ -1,43 +1,40 @@
-
 {% extends "base.html" %}
 {% block title %}Кабинет студента — The Deadline Vault{% endblock %}
 {% block content %}
 <div class="dashboard-page">
   <div class="dashboard-shell">
     <aside class="sidebar glass">
-      <div class="profile-avatar">⭐</div>
-      <h2>{{ user.full_name }}</h2>
-      <p>{{ user.group }} · {{ user.course }} курс</p>
-      <div class="muted">{{ user.email }}</div>
+      <div class="profile-avatar">🎓</div>
+      <h2 style="font-size: 1.2rem; font-weight: 700;">{{ user.full_name }}</h2>
+      <p style="color: var(--accent-cyan); font-size: 0.9rem; font-weight: 600;">{{ user.group }} · {{ user.course }} курс</p>
+      <div class="muted" style="font-size: 0.8rem;">{{ user.email }}</div>
+
       <div class="menu-list">
-        <a href="{{ url_for('student_dashboard') }}" class="menu-link">Все материалы</a>
-        <a href="{{ url_for('student_dashboard', favorites='1') }}" class="menu-link">Избранное ✨</a>
-        <a href="{{ url_for('create_material') }}" class="menu-link">Загрузить материал ⭐</a>
-        <a href="{{ url_for('profile') }}" class="menu-link">Профиль</a>
+        <a href="{{ url_for('student_dashboard') }}" class="menu-link {% if not only_favorites %}active{% endif %}">📚 Моя группа [cite: 1023]</a>
+        <a href="{{ url_for('student_dashboard', favorites='1') }}" class="menu-link {% if only_favorites == '1' %}active{% endif %}">💖 Мое избранное [cite: 1380]</a>
+        <a href="{{ url_for('create_material') }}" class="menu-link">📤 Опубликовать файл</a>
       </div>
     </aside>
 
     <main class="content-column">
       <section class="hero glass">
-        <div class="pill">✨ Студент</div>
-        <h1>Добро пожаловать ⭐</h1>
-        <p>Загружайте свои материалы, открывайте одобренные записи и сохраняйте важное в избранное.</p>
+        <div class="pill">⭐ Пространство студента</div>
+        <h1>Учебные каталоги и файлы</h1>
+        <p>Используйте поисковую строку по иерархии категорий, чтобы мгновенно скачивать нужные лекции и методички[cite: 1023, 1027].</p>
       </section>
 
-      <section class="panel-head">
-        <a class="primary-btn" href="{{ url_for('create_material') }}">⭐ Загрузить материал</a>
-      </section>
-
-      <section class="glass panel">
+      <section class="glass" style="padding: 1.5rem; margin-bottom: 2rem;">
         <form class="toolbar-form" method="get">
-          <input type="text" name="q" value="{{ request.args.get('q', '') }}" placeholder="Поиск по названию, описанию, автору">
+          <input type="text" name="q" value="{{ request.args.get('q', '') }}" placeholder="Поиск по названию или тексту...">
+          <input type="text" name="discipline" value="{{ request.args.get('discipline', '') }}" placeholder="Дисциплина [cite: 1023]">
           <select name="type">
             <option value="">Все типы</option>
-            <option value="лекции" {% if selected_type == "лекции" %}selected{% endif %}>Лекции</option>
-            <option value="практика" {% if selected_type == "практика" %}selected{% endif %}>Практика</option>
-            <option value="методичка" {% if selected_type == "методичка" %}selected{% endif %}>Методичка</option>
+            <option value="Лекции" {% if selected_type == "Лекции" %}selected{% endif %}>Лекции</option>
+            <option value="Практика" {% if selected_type == "Практика" %}selected{% endif %}>Практика</option>
+            <option value="Методичка" {% if selected_type == "Методичка" %}selected{% endif %}>Методичка</option>
           </select>
-          <button class="primary-btn" type="submit">Найти</button>
+          {% if only_favorites == '1' %}<input type="hidden" name="favorites" value="1">{% endif %}
+          <button class="primary-btn" type="submit">Применить</button>
         </form>
       </section>
 
@@ -50,31 +47,22 @@
             <form method="post" action="{{ url_for('toggle_favorite', material_id=item.id) }}">
               <button class="star-btn" type="submit">{% if item.id in favorites %}⭐{% else %}☆{% endif %}</button>
             </form>
-            {% else %}
-            <span class="status-chip status-{{ item.status }}">{{ item.status }}</span>
             {% endif %}
           </div>
-          <h3>{{ item.title }}</h3>
-          <p class="muted">{{ item.description }}</p>
-          <div class="card-meta">Автор: {{ item.author_name }}</div>
-          <div class="card-meta">Статус: {{ item.status }}</div>
-          {% if item.original_filename %}
-          <div class="file-chip">📎 {{ item.original_filename }}</div>
-          {% endif %}
+          <h3 style="font-size: 1.2rem; font-weight:600;">{{ item.title }}</h3>
+          <p class="muted" style="font-size:0.85rem;">{{ item.description }}</p>
+          <div class="card-meta">
+            <span>📚 Дисциплина: <strong>{{ item.discipline or '—' }}</strong></span>
+            <span>📝 Тема: {{ item.topic or '—' }}</span>
+          </div>
           <div class="card-actions">
-            <a class="primary-btn" href="{{ url_for('material_detail', material_id=item.id) }}">Открыть ⭐</a>
-            {% if item.author_id == user.id %}
-            <a class="secondary-btn" href="{{ url_for('edit_material', material_id=item.id) }}">Редактировать</a>
-            <form method="post" action="{{ url_for('delete_material', material_id=item.id) }}" onsubmit="return confirm('Удалить материал?');">
-              <button type="submit" class="link-btn danger">Удалить</button>
-            </form>
-            {% endif %}
+            <a class="primary-btn" href="{{ url_for('material_detail', material_id=item.id) }}" style="width: 100%; text-align: center; text-decoration: none;">Открыть материал</a>
           </div>
         </article>
         {% else %}
-        <div class="empty-state glass">
-          <h3>Материалы не найдены</h3>
-          <p>Попробуйте изменить фильтры или загрузите свой первый материал.</p>
+        <div class="empty-state glass" style="grid-column: 1/-1;">
+          <h3>Документы не найдены</h3>
+          <p class="muted">Попробуйте изменить критерии поискового запроса.</p>
         </div>
         {% endfor %}
       </section>

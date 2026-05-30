@@ -1,63 +1,81 @@
-
 {% extends "base.html" %}
-{% block title %}
-{% if mode == "create" %}Новый материал{% elif mode == "moderator_edit" %}Редактирование материала модератором{% else %}Редактирование материала{% endif %}
-{% endblock %}
+{% block title %}{% if mode == "create" %}Создание материала{% else %}Редактирование материала{% endif %}{% endblock %}
 {% block content %}
 <div class="form-page">
-  <div class="form-card glass">
-    <div class="pill">
-      {% if editor_role == "teacher" %}✨ Преподаватель{% elif editor_role == "student" %}⭐ Студент{% else %}✨ Модератор{% endif %}
-    </div>
-    <h1 class="section-title">
-      {% if mode == "create" %}Загрузить материал{% elif mode == "moderator_edit" %}Редактировать материал{% else %}Редактировать материал{% endif %}
+  <div class="form-card glass" style="padding: 3rem; max-width: 800px; margin: 0 auto;">
+    <div class="pill">📂 Репозиторий контента</div>
+    <h1 style="font-size: 1.8rem; font-weight:700; margin-bottom: 1.5rem;">
+      {% if mode == "create" %}Публикация нового материала{% else %}Редактирование и создание новой версии{% endif %}
     </h1>
+
     <form class="auth-form" method="post" enctype="multipart/form-data">
       <div class="sr-field">
-        <label>Название</label>
-        <input name="title" type="text" value="{{ form.title }}" placeholder="Введите название">
+        <label for="title">Название учебного материала</label>
+        <input id="title" name="title" type="text" value="{{ form.title }}" placeholder="Пример: Лекция 4. Индексы в СУБД">
         {% if errors.title %}<p class="sr-error">{{ errors.title }}</p>{% endif %}
       </div>
+
       <div class="two-col">
         <div class="sr-field">
-          <label>Тип</label>
-          <select name="type">
-            <option value="">Выберите тип</option>
-            {% for t in ["Лекции", "Практика", "Методичка"] %}
-            <option value="{{ t }}" {% if form.type == t %}selected{% endif %}>{{ t }}</option>
-            {% endfor %}
-          </select>
-          {% if errors.type %}<p class="sr-error">{{ errors.type }}</p>{% endif %}
+          <label for="faculty">Факультет / Институт</label>
+          <input id="faculty" name="faculty" type="text" value="{{ form.faculty }}" placeholder="Пример: ИИМР">
+          {% if errors.faculty %}<p class="sr-error">{{ errors.faculty }}</p>{% endif %}
         </div>
         <div class="sr-field">
-          <label>Целевая группа</label>
-          <input name="target_group" type="text" value="{{ form.target_group }}" placeholder="Например ИВТ-ПО-202Б">
+          <label for="target_group">Целевая группа</label>
+          <input id="target_group" name="target_group" type="text" value="{{ form.target_group }}" placeholder="Пример: ИВТ-ПО-202Б">
           {% if errors.target_group %}<p class="sr-error">{{ errors.target_group }}</p>{% endif %}
         </div>
       </div>
+
+      <div class="two-col">
+        <div class="sr-field">
+          <label for="discipline">Учебная дисциплина</label>
+          <input id="discipline" name="discipline" type="text" value="{{ form.discipline }}" placeholder="Пример: Базы данных">
+          {% if errors.discipline %}<p class="sr-error">{{ errors.discipline }}</p>{% endif %}
+        </div>
+        <div class="sr-field">
+          <label for="topic">Тема занятия / Лекции</label>
+          <input id="topic" name="topic" type="text" value="{{ form.topic }}" placeholder="Пример: Транзакции и логи">
+          {% if errors.topic %}<p class="sr-error">{{ errors.topic }}</p>{% endif %}
+        </div>
+      </div>
+
       <div class="sr-field">
-        <label>Краткое описание</label>
-        <input name="description" type="text" value="{{ form.description }}" placeholder="Краткое описание материала">
+        <label for="type">Категория материала</label>
+        <select id="type" name="type">
+          <option value="">Выберите категорию</option>
+          {% for t in ["Лекции", "Практика", "Методичка"] %}
+          <option value="{{ t }}" {% if form.type == t %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.type %}<p class="sr-error">{{ errors.type }}</p>{% endif %}
+      </div>
+
+      <div class="sr-field">
+        <label for="description">Краткая аннотация (описание)</label>
+        <input id="description" name="description" type="text" value="{{ form.description }}" placeholder="Основные тезисы файла...">
         {% if errors.description %}<p class="sr-error">{{ errors.description }}</p>{% endif %}
       </div>
+
       <div class="sr-field">
-        <label>Текстовое содержимое</label>
-        <textarea name="content" rows="10" placeholder="Введите текст материала или оставьте поле пустым, если загружаете файл">{{ form.content }}</textarea>
+        <label for="content">Текстовый блок контента</label>
+        <textarea id="content" name="content" rows="8" placeholder="Полное текстовое содержание лекции или инструкции...">{{ form.content }}</textarea>
         {% if errors.content %}<p class="sr-error">{{ errors.content }}</p>{% endif %}
       </div>
+
       <div class="sr-field">
-        <label>Файл материала</label>
-        <input name="attachment" type="file">
+        <label for="attachment">Прикрепить файл документа (PDF, DOCX, ZIP)</label>
+        <input id="attachment" name="attachment" type="file">
         {% if material and material.original_filename %}
-        <p class="file-hint">Текущий файл: {{ material.original_filename }}</p>
+        <p class="muted" style="margin-top: 0.3rem;">📎 Актуальный файл версии: <strong>{{ material.original_filename }}</strong></p>
         {% endif %}
         {% if errors.file %}<p class="sr-error">{{ errors.file }}</p>{% endif %}
       </div>
-      <div class="card-actions">
-        <button class="primary-btn" type="submit">
-          {% if mode == "create" %}⭐ Отправить на модерацию{% elif mode == "moderator_edit" %}✨ Сохранить как модератор{% else %}⭐ Сохранить изменения{% endif %}
-        </button>
-        <a class="secondary-btn" href="{% if editor_role == 'teacher' %}{{ url_for('teacher_dashboard') }}{% elif editor_role == 'student' %}{{ url_for('student_dashboard') }}{% else %}{{ url_for('moderator_dashboard') }}{% endif %}">Назад</a>
+
+      <div class="card-actions" style="margin-top: 1.5rem;">
+        <button class="primary-btn" type="submit">🚀 Направить на модерацию</button>
+        <a class="secondary-btn" href="{{ url_for('dashboard') }}">Отмена</a>
       </div>
     </form>
   </div>

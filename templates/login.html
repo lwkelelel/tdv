@@ -2,36 +2,37 @@
 {% block title %}Вход — The Deadline Vault{% endblock %}
 {% block content %}
 <div class="auth-page">
-  <div class="auth-card glass">
-    <div class="pill">✨ Добро пожаловать</div>
-    <div class="auth-icon">⭐</div>
-    <h1 class="auth-title">The Deadline Vault</h1>
-    <p class="auth-subtitle">Войдите в систему, чтобы открыть личный кабинет, материалы и дедлайны по вашей роли.</p>
+  <div class="split-layout">
+    <section class="marketing-card glass">
+      <div class="pill">✨ Авторизованный доступ</div>
+      <div class="profile-avatar">🔒</div>
+      <h1 style="font-size: 2.5rem; font-weight:800; line-height:1.2;">The Deadline Vault</h1>
+      <p class="muted" style="font-size: 1.1rem;">Локальная закрытая экосистема структурированного хранения учебных материалов вашей группы с обязательной премодерацией.</p>
+    </section>
 
-    <form class="auth-form" method="post">
-      {% if errors.general %}<p class="sr-error">{{ errors.general }}</p>{% endif %}
-      <div class="sr-field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="Введите email">
-        {% if errors.email %}<p class="sr-error">{{ errors.email }}</p>{% endif %}
-      </div>
-      <div class="sr-field">
-        <label for="password">Пароль</label>
-        <input id="password" name="password" type="password" placeholder="Введите пароль">
-        {% if errors.password %}<p class="sr-error">{{ errors.password }}</p>{% endif %}
-      </div>
-      <button class="primary-btn" type="submit">⭐ Войти</button>
-    </form>
+    <section class="auth-card glass">
+      <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; font-weight: 700;">Войти в личный кабинет</h2>
 
-    <div class="demo-card">
-      <div class="demo-title">Тестовые аккаунты</div>
-      <div class="demo-item">Студент: student@vault.ru / student123</div>
-      <div class="demo-item">Преподаватель: teacher@vault.ru / teacher123</div>
-      <div class="demo-item">Модератор: moderator@vault.ru / moderator123</div>
-      <div class="demo-item">Админ: admin@vault.ru / admin123</div>
-    </div>
+      <form class="auth-form" method="post">
+        {% if errors.general %}<p class="sr-error" style="background: rgba(239,68,68,0.08); padding: 0.8rem; border-radius: 8px; margin-bottom: 1rem;">⚠️ {{ errors.general }}</p>{% endif %}
 
-    <p class="auth-bottom-text">Нужен аккаунт? <a href="{{ url_for('register_choice') }}">Выбрать форму регистрации ✨</a></p>
+        <div class="sr-field">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="username@domain.ru">
+          {% if errors.email %}<p class="sr-error">{{ errors.email }}</p>{% endif %}
+        </div>
+
+        <div class="sr-field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" placeholder="••••••••">
+          {% if errors.password %}<p class="sr-error">{{ errors.password }}</p>{% endif %}
+        </div>
+
+        <button class="primary-btn" type="submit" style="width: 100%; margin-top: 0.5rem; padding: 1rem;">Авторизоваться</button>
+      </form>
+
+      <p class="auth-bottom-text">У вас еще нет профиля? <a href="{{ url_for('register_choice') }}">Пройти регистрацию ✨</a></p>
+    </section>
   </div>
 </div>
 {% endblock %}

@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% block title %}Панель модератора — The Deadline Vault{% endblock %}
 {% block content %}
@@ -6,54 +5,71 @@
   <div class="dashboard-shell single">
     <main class="content-column">
       <section class="hero glass">
-        <div class="pill">✨ Модератор</div>
-        <h1>Проверка материалов</h1>
-        <p>Просматривайте новые материалы, редактируйте их при необходимости, одобряйте публикацию или отправляйте на доработку.</p>
+        <div class="pill">🛡️ Модерация контента</div>
+        <h1>Контроль качества материалов</h1>
+        <p>Анализируйте входящие публикации, проверяйте прикрепленные файлы, оставляйте обратную связь авторам.</p>
       </section>
 
-      <section class="glass panel">
+      <section class="glass panel" style="padding: 1.5rem; margin-bottom: 2rem;">
         <form class="toolbar-form" method="get">
-          <select name="status">
-            <option value="">Все статусы</option>
-            <option value="pending" {% if status_filter == "pending" %}selected{% endif %}>На модерации</option>
-            <option value="approved" {% if status_filter == "approved" %}selected{% endif %}>Одобрено</option>
-            <option value="rejected" {% if status_filter == "rejected" %}selected{% endif %}>Отклонено</option>
+          <label style="font-size: 0.9rem; color: var(--text-muted);">Фильтр по статусу:</label>
+          <select name="status" style="max-width: 250px;">
+            <option value="">Все материалы</option>
+            <option value="pending" {% if status_filter == "pending" %}selected{% endif %}>На проверке (Pending)</option>
+            <option value="approved" {% if status_filter == "approved" %}selected{% endif %}>Одобренные (Approved)</option>
+            <option value="rejected" {% if status_filter == "rejected" %}selected{% endif %}>Отклоненные (Rejected)</option>
           </select>
-          <button class="primary-btn" type="submit">Показать</button>
+          <button class="primary-btn" type="submit">Применить фильтр</button>
         </form>
       </section>
 
       <section class="card-grid one-col">
         {% for item in materials %}
-        <article class="card glass">
+        <article class="card glass" style="position: relative;">
           <div class="card-top">
-            <span class="tag">{{ item.type }}</span>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <span class="tag">{{ item.type }}</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Целевая группа: <strong>{{ item.target_group }}</strong></span>
+            </div>
             <span class="status-chip status-{{ item.status }}">{{ item.status }}</span>
           </div>
-          <h3>{{ item.title }}</h3>
-          <p class="muted">{{ item.description }}</p>
-          <div class="card-meta">Автор: {{ item.author_name }} · Группа: {{ item.target_group }}</div>
-          {% if item.original_filename %}
-          <div class="file-chip">📎 {{ item.original_filename }}</div>
-          {% endif %}
-          <details class="details-box">
-            <summary>Показать содержимое</summary>
-            <div class="detail-content">{{ item.content }}</div>
-          </details>
-          <div class="card-actions">
-            <a class="secondary-btn" href="{{ url_for('moderator_edit_material', material_id=item.id) }}">Редактировать ✨</a>
-            <a class="secondary-btn" href="{{ url_for('material_detail', material_id=item.id) }}">Открыть</a>
+          
+          <h3 style="font-size: 1.3rem; font-weight: 600;">{{ item.title }}</h3>
+          <p class="muted" style="border-left: 2px solid var(--accent-cyan); padding-left: 0.8rem;">{{ item.description }}</p>
+          
+          <div class="card-meta" style="background: rgba(0,0,0,0.15); padding: 0.6rem 1rem; border-radius: 6px;">
+            👤 Автор ID: <strong>{{ item.author_id }}</strong> ({{ item.author_name }}) &nbsp;|&nbsp; 📅 Обновлено: {{ item.updated_at }}
           </div>
-          <form class="review-form" method="post" action="{{ url_for('review_material', material_id=item.id) }}">
-            <textarea name="comment" rows="3" placeholder="Комментарий модератора">{{ item.moderator_comment }}</textarea>
-            <div class="card-actions">
-              <button class="primary-btn" name="action" value="approve" type="submit">Одобрить ⭐</button>
-              <button class="secondary-btn reject-btn" name="action" value="reject" type="submit">Отклонить</button>
+
+          {% if item.original_filename %}
+          <div class="file-chip">
+            📎 Прикрепленный файл: <strong>{{ item.original_filename }}</strong>
+          </div>
+          {% endif %}
+
+          <details class="details-box" style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--panel-border);">
+            <summary style="cursor: pointer; font-weight: 600; color: var(--accent-cyan);">📄 Показать полный текст содержимого</summary>
+            <div class="detail-content" style="white-space: pre-wrap; margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;">{{ item.content }}</div>
+          </details>
+
+          <form class="review-form" method="post" action="{{ url_for('review_material', material_id=item.id) }}" style="background: rgba(255,255,255,0.02); padding: 1.2rem; border-radius: var(--radius-md); border: 1px solid var(--panel-border); margin-top: 0.5rem;">
+            <div class="sr-field">
+              <label style="font-weight: 600; color: #cbd5e1;">Обратная связь / Комментарий модератора:</label>
+              <textarea name="comment" rows="2" placeholder="Укажите причину отказа или замечания по оформлению...">{{ item.moderator_comment }}</textarea>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+              <a class="secondary-btn" href="{{ url_for('moderator_edit_material', material_id=item.id) }}" style="padding: 0.6rem 1rem; font-size: 0.9rem;">✏️ Править текст</a>
+              <a class="secondary-btn" href="{{ url_for('material_detail', material_id=item.id) }}" style="padding: 0.6rem 1rem; font-size: 0.9rem;">👀 Просмотр</a>
+              <button class="primary-btn" name="action" value="approve" type="submit" style="background: linear-gradient(135deg, var(--success) 0%, #047857 100%); box-shadow: 0 4px 10px rgba(16,185,129,0.3); padding: 0.6rem 1.2rem; font-size: 0.9rem;">Одобрить публикацию</button>
+              <button class="primary-btn" name="action" value="reject" type="submit" style="background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%); box-shadow: 0 4px 10px rgba(239,68,68,0.3); padding: 0.6rem 1.2rem; font-size: 0.9rem;">Отклонить</button>
             </div>
           </form>
         </article>
         {% else %}
-        <div class="empty-state glass"><h3>Нет материалов для проверки</h3></div>
+        <div class="empty-state glass">
+          <h3 style="margin-bottom: 0.5rem;">Входящих задач на проверку нет</h3>
+          <p>Все материалы проверены и распределены по группам.</p>
+        </div>
         {% endfor %}
       </section>
     </main>

@@ -1,38 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Регистрация — The Deadline Vault{% endblock %}
 {% block content %}
-<div class="auth-page wide-auth">
-  <div class="split-layout register-choice-layout">
+<div class="auth-page">
+  <div class="split-layout">
     <section class="marketing-card glass">
-      <div class="pill">✨ The Deadline Vault</div>
-      <div class="auth-icon">⭐</div>
-      <h1 class="hero-title">Выберите формат регистрации</h1>
-      <p class="hero-subtitle">Для студентов и преподавателей доступны разные анкеты, чтобы личный кабинет сразу содержал нужные поля и функции.</p>
-      <div class="feature-grid one-column-features">
-        <div class="feature-item"><strong>⭐ Студент</strong><span>Группа, курс, поиск по материалам и избранное.</span></div>
-        <div class="feature-item"><strong>✨ Преподаватель</strong><span>Кафедра, дисциплина, должность и управление материалами.</span></div>
-      </div>
+      <div class="pill">✨ Смарт-платформа</div>
+      <div class="profile-avatar">🎯</div>
+      <h1 style="font-size: 2.3rem; font-weight: 800;">Регистрация профиля</h1>
+      <p class="muted">Выбор правильной роли позволяет сразу инициализировать необходимые таблицы данных и метаданные для вашего личного кабинета.</p>
     </section>
-    <section class="auth-card glass register-choice-card">
-      <h2 class="section-title">Кто вы?</h2>
-      <p class="auth-subtitle">Выберите подходящую форму регистрации.</p>
+
+    <section class="auth-card glass">
+      <h2 style="font-size: 1.8rem; font-weight: 700;">Кто вы в системе?</h2>
+      <p class="muted" style="margin-bottom: 1.5rem;">Выберите соответствующую форму анкеты.</p>
+
       <div class="choice-stack">
         <a class="choice-card" href="{{ url_for('register_student') }}">
           <div class="choice-icon">⭐</div>
           <div>
-            <strong>Регистрация студента</strong>
-            <span>Учебная группа, курс и доступ к материалам.</span>
+            <strong style="display:block; font-size:1.1rem; margin-bottom:0.2rem;">Я — Студент</strong>
+            <span class="muted" style="font-size:0.85rem;">Учебная группа, управление своим курсом, моментальный поиск лекций и личное избранное.</span>
           </div>
         </a>
         <a class="choice-card" href="{{ url_for('register_teacher') }}">
           <div class="choice-icon">✨</div>
           <div>
-            <strong>Регистрация преподавателя</strong>
-            <span>Кафедра, дисциплина и личный кабинет автора материалов.</span>
+            <strong style="display:block; font-size:1.1rem; margin-bottom:0.2rem;">Я — Преподаватель</strong>
+            <span class="muted" style="font-size:0.85rem;">Кафедра, ведение дисциплин, удобная публикация методических материалов и трекинг модерации.</span>
           </div>
         </a>
       </div>
-      <p class="auth-bottom-text">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+      <p class="auth-bottom-text">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти в систему</a></p>
     </section>
   </div>
 </div>

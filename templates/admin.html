@@ -5,46 +5,51 @@
   <div class="dashboard-shell single">
     <main class="content-column">
       <section class="hero glass">
-        <div class="pill">✨ Администратор</div>
-        <h1>Управление системой</h1>
-        <p>Контроль пользователей, ролей и общей активности платформы.</p>
+        <div class="pill">🛠️ Администратор</div>
+        <h1>Контроль учетных записей системы</h1>
+        <p>Изменение глобальных ролей пользователей, управление правами доступа и аудит активности.</p>
       </section>
 
       <section class="stats-grid">
-        <div class="stat-card glass"><span>Пользователи</span><strong>{{ stats.users }}</strong></div>
-        <div class="stat-card glass"><span>Студенты</span><strong>{{ stats.students }}</strong></div>
-        <div class="stat-card glass"><span>Преподаватели</span><strong>{{ stats.teachers }}</strong></div>
-        <div class="stat-card glass"><span>Модераторы</span><strong>{{ stats.moderators }}</strong></div>
-        <div class="stat-card glass"><span>Материалы</span><strong>{{ stats.materials }}</strong></div>
-        <div class="stat-card glass"><span>На модерации</span><strong>{{ stats.pending }}</strong></div>
+        <div class="stat-card glass"><span>Всего пользователей</span><strong>{{ stats.users }}</strong></div>
+        <div class="stat-card glass"><span>Зарегистрировано студентов</span><strong>{{ stats.students }}</strong></div>
+        <div class="stat-card glass"><span>Преподавательский состав</span><strong>{{ stats.teachers }}</strong></div>
+        <div class="stat-card glass"><span>Действующие модераторы</span><strong>{{ stats.moderators }}</strong></div>
+        <div class="stat-card glass"><span>Всего материалов в БД</span><strong>{{ stats.materials }}</strong></div>
+        <div class="stat-card glass" style="border: 1px solid var(--warning);"><span>Очередь модерации</span><strong style="color: var(--warning);">{{ stats.pending }}</strong></div>
       </section>
 
+      <h2 style="font-size: 1.4rem; font-weight:600; margin-top: 2rem; margin-bottom: 0.5rem;">База данных аккаунтов</h2>
       <section class="table-wrap glass">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Пользователь</th>
-              <th>Email</th>
-              <th>Роль</th>
-              <th>Группа</th>
-              <th>Действие</th>
+              <th>Пользователь (ФИО)</th>
+              <th>Электронная почта</th>
+              <th>Текущая роль</th>
+              <th>Академ. группа</th>
+              <th>Назначить новую роль</th>
             </tr>
           </thead>
           <tbody>
             {% for u in users %}
             <tr>
-              <td>{{ u.full_name }}</td>
+              <td style="font-weight: 600; color: var(--text-primary);">{{ u.full_name }}</td>
               <td>{{ u.email }}</td>
-              <td>{{ u.role }}</td>
-              <td>{{ u.student_group or "—" }}</td>
               <td>
-                <form class="inline-form" method="post" action="{{ url_for('change_user_role', user_id=u.id) }}">
-                  <select name="role">
+                <span class="status-chip {% if u.role=='admin' %}status-rejected{% elif u.role=='moderator' %}status-pending{% else %}status-approved{% endif %}" style="font-size: 0.7rem;">
+                  {{ u.role }}
+                </span>
+              </td>
+              <td style="color: var(--accent-cyan); font-weight: 500;">{{ u.student_group or "—" }}</td>
+              <td>
+                <form class="inline-form" method="post" action="{{ url_for('change_role', user_id=u.id) }}" style="display: flex; gap: 0.5rem; align-items: center;">
+                  <select name="role" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; width: auto;">
                     {% for role in ["student","teacher","moderator","admin"] %}
                     <option value="{{ role }}" {% if u.role == role %}selected{% endif %}>{{ role }}</option>
                     {% endfor %}
                   </select>
-                  <button class="primary-btn small-btn" type="submit">Сохранить</button>
+                  <button class="primary-btn" type="submit" style="padding: 0.4rem 1rem; font-size: 0.85rem; border-radius: var(--radius-sm);">Сохранить</button>
                 </form>
               </td>
             </tr>

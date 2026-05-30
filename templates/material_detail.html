@@ -1,38 +1,51 @@
-
 {% extends "base.html" %}
 {% block title %}{{ material.title }} — The Deadline Vault{% endblock %}
 {% block content %}
 <div class="form-page">
-  <div class="form-card glass">
-    <div class="pill">✨ Материал</div>
-    <h1 class="section-title">{{ material.title }}</h1>
-    <p class="muted">{{ material.description }}</p>
+  <div class="form-card glass" style="max-width: 900px; margin: 0 auto; padding: 3rem;">
+    <div class="pill">ℹ️ Просмотр контента</div>
+    <h1 style="font-size: 2rem; font-weight:700; margin-bottom: 0.5rem;">{{ material.title }}</h1>
+    <p class="muted" style="margin-bottom: 2rem; font-size: 1.05rem;">{{ material.description }}</p>
 
-    <div class="teacher-meta-list material-meta-list">
-      <div><span>Тип</span><strong>{{ material.type }}</strong></div>
-      <div><span>Автор</span><strong>{{ material.author_name }}</strong></div>
-      <div><span>Группа</span><strong>{{ material.target_group or '—' }}</strong></div>
-      <div><span>Статус</span><strong>{{ material.status }}</strong></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; background: rgba(0,0,0,0.02); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--panel-border);">
+      <div><span class="muted">Институт/Факультет:</span> <strong style="display:block;">{{ material.faculty or 'Не указан' }}</strong></div>
+      <div><span class="muted">Учебная группа:</span> <strong style="display:block; color: var(--accent-cyan);">{{ material.target_group }}</strong></div>
+      <div><span class="muted">Дисциплина:</span> <strong style="display:block;">{{ material.discipline or 'Не указана' }}</strong></div>
+      <div><span class="muted">Тема занятия:</span> <strong style="display:block;">{{ material.topic or 'Общая' }}</strong></div>
+      <div><span class="muted">Категория:</span> <strong style="display:block;">{{ material.type }}</strong></div>
+      <div><span class="muted">Статус:</span> <strong style="display:block;">{{ material.status }}</strong></div>
     </div>
+
+    <div style="background: rgba(255,255,255,0.01); padding: 2rem; border-radius: 8px; border: 1px solid var(--panel-border); white-space: pre-wrap; margin-bottom: 2rem; line-height: 1.7;">{{ material.content }}</div>
 
     {% if material.original_filename %}
-    <div class="download-box">
-      <span>Прикреплённый файл: <strong>{{ material.original_filename }}</strong></span>
-      <a class="primary-btn" href="{{ url_for('uploaded_file', filename=material.stored_filename) }}">Скачать файл ⭐</a>
+    <div class="file-chip" style="padding: 1rem; display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: none; margin-bottom: 2rem;">
+      <span>📎 Вложенный файл публикации: <strong>{{ material.original_filename }}</strong></span>
+      <a class="primary-btn" href="{{ url_for('uploaded_file', filename=material.stored_filename) }}" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Скачать файл</a>
     </div>
     {% endif %}
 
-    <div class="detail-content material-content-block">{{ material.content }}</div>
-
-    {% if material.moderator_comment %}
-    <div class="comment-box">
-      <h3>Комментарий модератора</h3>
-      <p>{{ material.moderator_comment }}</p>
+    <div class="version-log-box">
+      <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: var(--accent-cyan);">📜 Хронология и контроль версий материала </h3>
+      {% for v in versions %}
+      <div class="version-item">
+        <div>
+          <span style="font-weight: 600;">Версия от {{ v.created_at }}</span>
+          {% if v.original_filename %}<span class="muted" style="margin-left: 1rem;">(Файл: {{ v.original_filename }})</span>{% endif %}
+        </div>
+        {% if material.author_id == user.id or user.role in ['admin', 'moderator'] %}
+        <form method="post" action="{{ url_for('rollback_version', material_id=material.id, version_id=v.id) }}">
+          <button type="submit" class="link-btn" style="color: var(--accent-purple); font-weight: 600;">Восстановить эту версию ↩️ </button>
+        </form>
+        {% endif %}
+      </div>
+      {% else %}
+      <p class="muted" style="font-size: 0.85rem;">Это первоначальная редакция документа. Изменения не фиксировались.</p>
+      {% endfor %}
     </div>
-    {% endif %}
 
-    <div class="card-actions">
-      <a class="secondary-btn" href="{{ url_for('dashboard') }}">Назад</a>
+    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+      <a class="secondary-btn" href="{{ url_for('dashboard') }}">Вернуться назад</a>
     </div>
   </div>
 </div>
