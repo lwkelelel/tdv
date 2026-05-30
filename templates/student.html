@@ -10,8 +10,8 @@
       <div class="muted" style="font-size: 0.8rem;">{{ user.email }}</div>
 
       <div class="menu-list">
-        <a href="{{ url_for('student_dashboard') }}" class="menu-link {% if not only_favorites %}active{% endif %}">📚 Моя группа [cite: 1023]</a>
-        <a href="{{ url_for('student_dashboard', favorites='1') }}" class="menu-link {% if only_favorites == '1' %}active{% endif %}">💖 Мое избранное [cite: 1380]</a>
+        <a href="{{ url_for('student_dashboard') }}" class="menu-link {% if not only_favorites %}active{% endif %}">📚 Моя группа</a>
+        <a href="{{ url_for('student_dashboard', favorites='1') }}" class="menu-link {% if only_favorites == '1' %}active{% endif %}">💖 Моё избранное</a>
         <a href="{{ url_for('create_material') }}" class="menu-link">📤 Опубликовать файл</a>
       </div>
     </aside>
@@ -20,13 +20,13 @@
       <section class="hero glass">
         <div class="pill">⭐ Пространство студента</div>
         <h1>Учебные каталоги и файлы</h1>
-        <p>Используйте поисковую строку по иерархии категорий, чтобы мгновенно скачивать нужные лекции и методички[cite: 1023, 1027].</p>
+        <p>Используйте поисковую строку по иерархии категорий, чтобы мгновенно скачивать нужные лекции и методички.</p>
       </section>
 
       <section class="glass" style="padding: 1.5rem; margin-bottom: 2rem;">
         <form class="toolbar-form" method="get">
           <input type="text" name="q" value="{{ request.args.get('q', '') }}" placeholder="Поиск по названию или тексту...">
-          <input type="text" name="discipline" value="{{ request.args.get('discipline', '') }}" placeholder="Дисциплина [cite: 1023]">
+          <input type="text" name="discipline" value="{{ request.args.get('discipline', '') }}" placeholder="Дисциплина">
           <select name="type">
             <option value="">Все типы</option>
             <option value="Лекции" {% if selected_type == "Лекции" %}selected{% endif %}>Лекции</option>
